@@ -18,3 +18,10 @@ body {
 .animate-blink {
   animation: blink 1s infinite;
 }
+
+.markdown-body { font-size: 0.875rem; line-height: 1.5; }
+.markdown-body p { margin-bottom: 0.5em; }
+.markdown-body p:last-child { margin-bottom: 0; }
+.markdown-body ul { list-style-type: disc; margin-left: 1.5em; margin-bottom: 0.5em; }
+.markdown-body ol { list-style-type: decimal; margin-left: 1.5em; margin-bottom: 0.5em; }
+.markdown-body strong { font-weight: 600; }

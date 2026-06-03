@@ -37,7 +37,7 @@ export default function ZoneStats() {
       style={{ background: '#ffffff', borderColor: '#d0d7de' }}
     >
       <div className="border-b px-4 py-3" style={{ borderColor: '#d0d7de' }}>
-        <h2 className="text-sm font-semibold text-white">Zone Recalculation History</h2>
+        <h2 className="text-sm font-semibold text-gray-900">Zone Recalculation History</h2>
         <p className="text-xs" style={{ color: '#57606a' }}>
           Last {Math.min(zoneHistory.length, 10) || 1} snapshots (2s interval)
         </p>

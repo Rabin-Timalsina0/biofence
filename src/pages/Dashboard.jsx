@@ -1,6 +1,7 @@
 import { useSimStore } from '../store/useSimStore'
 import AlertFeed from '../components/AlertFeed'
 import ZoneStats from '../components/ZoneStats'
+import SpeciesAlertChart from '../components/SpeciesAlertChart'
 
 function StatCard({ label, value, accent }) {
   return (
@@ -8,7 +9,7 @@ function StatCard({ label, value, accent }) {
       className="rounded-lg border p-4"
       style={{ background: '#ffffff', borderColor: '#d0d7de' }}
     >
-      <div className="text-2xl font-bold text-white">{value}</div>
+      <div className="text-2xl font-bold text-gray-900">{value}</div>
       <div className="mt-1 text-xs font-medium uppercase tracking-wide" style={{ color: accent || '#57606a' }}>
         {label}
       </div>
@@ -33,12 +34,15 @@ export default function Dashboard() {
         <StatCard label="Rangers available" value={rangersAvailable} accent="#238636" />
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="min-h-[320px]">
           <AlertFeed />
         </div>
         <div className="min-h-[320px]">
           <ZoneStats />
+        </div>
+        <div className="min-h-[320px]">
+          <SpeciesAlertChart />
         </div>
       </div>
     </div>

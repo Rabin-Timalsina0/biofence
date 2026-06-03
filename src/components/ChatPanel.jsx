@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { useSimStore } from '../store/useSimStore'
 import { streamChatResponse } from '../lib/groqClient'
+import ReactMarkdown from 'react-markdown'
 
 const WELCOME =
   'Hello Ranger. I have access to the live simulation feed. Ask me about animal movements, threat levels, or request a situation report.'
@@ -80,7 +81,7 @@ export default function ChatPanel() {
       style={{ background: '#ffffff', borderColor: '#d0d7de' }}
     >
       <div className="border-b px-4 py-3" style={{ borderColor: '#d0d7de' }}>
-        <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
+        <h2 className="flex items-center gap-2 text-sm font-semibold text-gray-900">
           <i className="ti ti-robot" style={{ color: '#0969da' }} />
           AI Threat Analyst
         </h2>
@@ -93,7 +94,7 @@ export default function ChatPanel() {
             className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
           >
             <div
-              className="max-w-[90%] rounded-lg px-3 py-2 text-sm whitespace-pre-wrap"
+              className="max-w-[90%] rounded-lg px-3 py-2 text-sm markdown-body"
               style={{
                 background:
                   m.role === 'user' ? 'rgba(9, 105, 218, 0.2)' : 'rgba(0,0,0,0.05)',
@@ -104,7 +105,9 @@ export default function ChatPanel() {
                     : '1px solid #d0d7de',
               }}
             >
-              {m.content || (streaming && i === messages.length - 1 ? '…' : '')}
+              <ReactMarkdown>
+                {m.content || (streaming && i === messages.length - 1 ? '…' : '')}
+              </ReactMarkdown>
             </div>
           </div>
         ))}

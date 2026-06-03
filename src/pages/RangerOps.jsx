@@ -7,7 +7,7 @@ export default function RangerOps() {
   return (
     <div className="flex flex-col gap-6 p-6">
       <div>
-        <h2 className="mb-1 text-lg font-semibold text-white">Field Rangers</h2>
+        <h2 className="mb-1 text-lg font-semibold text-gray-900">Field Rangers</h2>
         <p className="mb-4 text-sm" style={{ color: '#57606a' }}>
           Auto-dispatch on simulation alerts · manual override available
         </p>
@@ -19,7 +19,7 @@ export default function RangerOps() {
         style={{ background: '#ffffff', borderColor: '#d0d7de' }}
       >
         <div className="border-b px-4 py-3" style={{ borderColor: '#d0d7de' }}>
-          <h2 className="text-sm font-semibold text-white">Patrol Log</h2>
+          <h2 className="text-sm font-semibold text-gray-900">Patrol Log</h2>
           <p className="text-xs" style={{ color: '#57606a' }}>
             Last 10 alert assignments
           </p>
@@ -48,8 +48,8 @@ export default function RangerOps() {
                     className="border-t"
                     style={{ borderColor: '#d0d7de' }}
                   >
-                    <td className="px-4 py-2.5 text-white">{row.time}</td>
-                    <td className="px-4 py-2.5 text-white">{row.species}</td>
+                    <td className="px-4 py-2.5 text-gray-900">{row.time}</td>
+                    <td className="px-4 py-2.5 text-gray-900">{row.species}</td>
                     <td className="px-4 py-2.5" style={{ color: '#24292f' }}>
                       {row.alertType}
                     </td>
