@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WildWatch - Chitwan Reality Update</title>
+    <title>Bio-Fence - Chitwan Reality Update</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -140,7 +140,7 @@
     <header class="header">
         <div class="brand">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-            WildWatch (Chitwan)
+            Bio-Fence (Chitwan)
         </div>
         <div class="status-indicator">
             <div class="status-dot"></div>
@@ -450,6 +450,14 @@
         let simSpeed = 1.0;
         let lastTimestamp = performance.now();
         
+        // Immediate Live Mode Check (Prevents race conditions)
+        const urlParams = new URLSearchParams(window.location.search);
+        let isLiveMode = urlParams.get('live') === 'true';
+        
+        let demoScriptStage = 0;
+        let demoTimer = 0;
+        let bannerTimeout = null;
+        
         let simHours = 12; // Start at 12:00 PM
         
         let redZones = [];
@@ -728,6 +736,11 @@
 
         // Setup Animals
         function setupAnimals() {
+            if (isLiveMode) {
+                setupScriptedDemo();
+                return;
+            }
+
             animals = [];
             
             // Only TWO groups of animals deployed + some gharials in river
@@ -756,7 +769,10 @@
             const banner = document.getElementById('alert-banner');
             banner.innerHTML = `⚠️ CRITICAL ALERT: ${animal.species.name} is ${type}!`;
             banner.classList.add('active');
-            setTimeout(() => banner.classList.remove('active'), 6000);
+
+            // Keep banner active for 8 seconds for visibility
+            if (bannerTimeout) clearTimeout(bannerTimeout);
+            bannerTimeout = setTimeout(() => banner.classList.remove('active'), 8000);
 
             const feed = document.getElementById('alert-feed');
             const card = document.createElement('div');
@@ -874,6 +890,7 @@
                 document.getElementById('recalc-timer').innerText = Math.max(0, Math.ceil(recalcTimer));
 
                 animals.forEach(a => a.update(dt, isNight));
+                if (isLiveMode) updateDemoScript(dtRaw);
             }
 
             if (width > 0) {
@@ -989,6 +1006,10 @@
         // --- Parent React bridge ---
         window.addEventListener('message', (e) => {
             if (!e.data || !e.data.type) return;
+            if (e.data.type === 'SET_LIVE_MODE') {
+                isLiveMode = e.data.value;
+                if (isLiveMode) setupScriptedDemo();
+            }
             if (e.data.type === 'SET_SPEED') {
                 simSpeed = e.data.value;
                 const speedEl = document.getElementById('sim-speed');
@@ -1016,7 +1037,89 @@
                 recalculateZones();
                 recalcTimer = 60;
             }
+            if (e.data.type === 'FORCE_ALERT') {
+                const endangered = animals.find(a => a.species.isEndangered) || animals[0];
+                if (endangered) {
+                    triggerAlert(endangered, "Simulated Threat: Buffer Zone Intrusion");
+                }
+            }
         });
+
+        function setupScriptedDemo() {
+            animals = [];
+            
+            // Tiger spawns just below the Rapti River, near the buffer zone
+            // We use fixed percentages for consistency across screen sizes
+            const tiger = new Animal(SPECIES[0]);
+            tiger.x = width * 0.3;
+            tiger.y = 180; 
+            tiger.heading = -Math.PI / 2; // Fixed heading
+            tiger.state = 'patrol';
+            tiger.alertCooldown = 0;
+            animals.push(tiger);
+
+            // Elephant herd in the center-right phanta
+            const eleLeader = new Animal(SPECIES[2]);
+            eleLeader.x = width * 0.7;
+            eleLeader.y = height * 0.5;
+            animals.push(eleLeader);
+            for(let i=0; i<4; i++) {
+                const e = new Animal(SPECIES[2], false, eleLeader);
+                animals.push(e);
+            }
+
+            // Gharials near the confluence
+            for(let i=0; i<2; i++) {
+                const g = new Animal(SPECIES[3]);
+                g.x = 100 + i*20; g.y = height * 0.4;
+                animals.push(g);
+            }
+
+            demoScriptStage = 1;
+            demoTimer = 0;
+            document.getElementById('animal-count-val').innerText = animals.length;
+        }
+
+        function updateDemoScript(dt) {
+            if (!isLiveMode) return;
+            demoTimer += dt;
+
+            // Stage 1: Tiger moves toward fence with some jitter
+            if (demoScriptStage === 1) {
+                const tiger = animals.find(a => a.species.id === 'tiger');
+                if (tiger) {
+                    if (tiger.y > 85) {
+                        // Natural jittery movement UP
+                        tiger.y -= 1.0 * (dt * 60); // Slightly slower for drama
+                        tiger.x += Math.sin(demoTimer * 3) * 0.8; 
+                        tiger.heading = -Math.PI / 2; // Keep it pointed UP
+                    } else {
+                        // FORCE alert if logic missed it
+                        if (tiger.alertCooldown <= 0) {
+                            triggerAlert(tiger, "Buffer Zone Breach");
+                            tiger.alertCooldown = 60; // Long cooldown for demo
+                        }
+                        demoScriptStage = 2;
+                    }
+                }
+            }
+
+            // Stage 2: After 12 seconds, force a Red Zone declaration
+            if (demoScriptStage === 2 && demoTimer > 12) {
+                const tiger = animals.find(a => a.species.id === 'tiger');
+                if (tiger) {
+                    // Inject history points to force a red zone around the breach
+                    for(let i=0; i<30; i++) {
+                        tiger.history.push({
+                            x: tiger.x + (Math.random()-0.5)*40, 
+                            y: tiger.y + (Math.random()-0.5)*40
+                        });
+                    }
+                    recalculateZones();
+                    demoScriptStage = 3;
+                }
+            }
+        }
 
         // --- Init ---
         function init() {

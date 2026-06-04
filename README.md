@@ -1,4 +1,4 @@
-# WildWatch — Chitwan National Park
+# Bio-Fence — Chitwan National Park
 
 Wildlife monitoring dashboard for Chitwan National Park, Nepal. React ops UI + canvas simulation via `postMessage`.
 
@@ -24,7 +24,7 @@ Open http://localhost:5173 — default route is `/dashboard`.
 
 ## Simulation bridge
 
-`public/wildwatch.html` runs in an iframe. Parent and iframe communicate only through `postMessage` (see `src/hooks/useSimBridge.js`).
+`public/bio-fence.html` runs in an iframe. Parent and iframe communicate only through `postMessage` (see `src/hooks/useSimBridge.js`).
 
 ## Tech
 

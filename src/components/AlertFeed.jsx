@@ -9,7 +9,7 @@ export default function AlertFeed() {
       style={{ background: '#ffffff', borderColor: '#d0d7de' }}
     >
       <div className="border-b px-4 py-3" style={{ borderColor: '#d0d7de' }}>
-        <h2 className="text-sm font-semibold text-white">Alert Feed</h2>
+        <h2 className="text-sm font-semibold text-gray-900">Alert Feed</h2>
         <p className="text-xs" style={{ color: '#57606a' }}>
           Live from simulation
         </p>
@@ -25,7 +25,7 @@ export default function AlertFeed() {
               key={a.id}
               className="rounded-md px-3 py-2.5"
               style={{
-                background: 'rgba(255,255,255,0.03)',
+                background: 'rgba(0,0,0,0.03)',
                 borderLeft: `3px solid ${a.color || '#da3633'}`,
               }}
             >
@@ -38,7 +38,7 @@ export default function AlertFeed() {
                   {a.time}
                 </span>
               </div>
-              <div className="text-sm font-semibold text-white">{a.species}</div>
+              <div className="text-sm font-semibold text-gray-900">{a.species}</div>
               <div className="text-xs" style={{ color: '#24292f' }}>
                 {a.type}
               </div>

@@ -14,6 +14,7 @@ export default function Simulation() {
   const onIframeLoad = useCallback(() => {
     postToSim(iframeRef, 'SET_PLAYING', isPlaying)
     postToSim(iframeRef, 'SET_SPEED', simSpeed)
+    postToSim(iframeRef, 'SET_LIVE_MODE', import.meta.env.VITE_LIVE_DEMO === 'true')
   }, [isPlaying, simSpeed])
 
   return (
@@ -26,8 +27,8 @@ export default function Simulation() {
       </button>
       <iframe
         ref={iframeRef}
-        src="/wildwatch.html"
-        title="WildWatch Simulation"
+        src={`/bio-fence.html${import.meta.env.VITE_LIVE_DEMO === 'true' ? '?live=true' : ''}`}
+        title="Bio-Fence Simulation"
         className="h-full w-full border-0"
         style={{ background: 'transparent' }}
         onLoad={onIframeLoad}

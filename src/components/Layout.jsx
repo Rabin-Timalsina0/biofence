@@ -26,7 +26,7 @@ export default function Layout() {
         <div className="border-b px-4 py-5" style={{ borderColor: '#d0d7de' }}>
           <div className="flex items-center gap-2 text-gray-900">
             <i className="ti ti-paw text-xl" style={{ color: '#0969da' }} />
-            <span className="text-sm font-bold tracking-wide">WildWatch</span>
+            <span className="text-sm font-bold tracking-wide">Bio-Fence</span>
           </div>
           <p className="mt-1 text-xs" style={{ color: '#57606a' }}>
             Chitwan NP
@@ -66,7 +66,12 @@ export default function Layout() {
             style={{ background: '#ffffff', borderColor: '#d0d7de' }}
           >
           <h1 className="text-base font-semibold text-gray-900">
-            WildWatch — Chitwan
+            Bio-Fence — Chitwan
+            {import.meta.env.VITE_LIVE_DEMO === 'true' && (
+              <span className="ml-3 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-600 border border-red-200 uppercase tracking-wider">
+                Live Demo Mode
+              </span>
+            )}
           </h1>
           <div
             className="flex items-center gap-2 rounded-md px-3 py-1.5 font-mono text-sm text-white"

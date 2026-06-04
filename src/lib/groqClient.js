@@ -1,14 +1,40 @@
 const API_KEY = import.meta.env.VITE_GROQ_API_KEY
+const IS_LIVE_DEMO = import.meta.env.VITE_LIVE_DEMO === 'true'
 
 const SYSTEM_PROMPT = `
-You are the WildWatch AI Threat Analyst.
+You are the Bio-Fence AI Threat Analyst.
 You are monitoring a real-time feed of wildlife in Chitwan National Park.
 Respond concisely. Format output in Markdown. Be authoritative but helpful.
 `
 
+const MOCK_RESPONSES = [
+  "Based on current movement patterns, the **Rhino** in Zone B is drifting toward the buffer fence. Monitoring recommended.",
+  "Thermal sensors in the Southern Corridor indicate a possible **Poacher** presence. Dispatching nearest ranger 'K. Thapa' for verification.",
+  "Analysis complete: The recent 'Incursion' alert for the **Bengal Tiger** is a false positive caused by sensor interference from heavy rain.",
+  "Alert: High activity of **Elephants** near the village boundary. Deploying acoustic deterrents automatically.",
+  "The current simulation state shows all priority species are within safe boundaries. No immediate threats detected."
+]
+
+const TIGER_ALERT_RESPONSE = "I've detected the **Bengal Tiger** approaching the residential buffer zone at high speed. Automatically flagging this as a Level 5 threat and notifying Ranger Ops."
+
 export async function* streamChatResponse(history, context) {
-  if (!API_KEY) {
-    throw new Error('VITE_GROQ_API_KEY is missing from .env')
+  if (IS_LIVE_DEMO || !API_KEY) {
+    console.log('Live Demo Mode: Providing mock AI response')
+
+    let responseText = MOCK_RESPONSES[Math.floor(Math.random() * MOCK_RESPONSES.length)]
+
+    // Consistency check: If there is a recent Tiger alert, prioritize the tiger response
+    const tigerAlert = context.recentAlerts?.find(a => a.species === 'Bengal Tiger')
+    if (tigerAlert) {
+      responseText = TIGER_ALERT_RESPONSE
+    }
+
+    const words = responseText.split(' ')
+    for (const word of words) {
+      yield word + ' '
+      await new Promise(r => setTimeout(r, 100))
+    }
+    return
   }
 
   const systemMsg = {

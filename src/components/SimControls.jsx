@@ -23,7 +23,7 @@ export default function SimControls({ iframeRef }) {
     <div
       className="flex flex-wrap items-center gap-4 rounded-lg border px-4 py-3 shadow-lg"
       style={{
-        background: 'rgba(22, 27, 34, 0.95)',
+        background: 'rgba(255, 255, 255, 0.95)',
         borderColor: '#d0d7de',
         backdropFilter: 'blur(8px)',
       }}
@@ -31,7 +31,7 @@ export default function SimControls({ iframeRef }) {
       <button
         type="button"
         onClick={togglePlay}
-        className="rounded-md px-4 py-2 text-sm font-medium text-white"
+        className="rounded-md px-4 py-2 text-sm font-medium text-white shadow-sm"
         style={{ background: '#0969da' }}
       >
         <i className={`ti ti-${isPlaying ? 'player-pause' : 'player-play'} mr-1`} />
@@ -39,7 +39,7 @@ export default function SimControls({ iframeRef }) {
       </button>
 
       <div className="flex items-center gap-2">
-        <span className="text-xs" style={{ color: '#57606a' }}>
+        <span className="text-xs font-semibold text-gray-600">
           Speed
         </span>
         <input
@@ -51,7 +51,7 @@ export default function SimControls({ iframeRef }) {
           onChange={(e) => onSpeed(e.target.value)}
           className="w-28 accent-blue-500"
         />
-        <span className="min-w-[3rem] font-mono text-sm text-white">
+        <span className="min-w-[3rem] font-mono text-sm font-semibold text-gray-900">
           {simSpeed.toFixed(1)}x
         </span>
       </div>
@@ -60,16 +60,14 @@ export default function SimControls({ iframeRef }) {
         <button
           type="button"
           onClick={() => postToSim(iframeRef, 'ADD_ANIMAL')}
-          className="rounded-md px-3 py-2 text-sm"
-          style={{ background: '#21262d', border: '1px solid #d0d7de', color: '#24292f' }}
+          className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-700 shadow-sm hover:bg-gray-50"
         >
           <i className="ti ti-plus" />
         </button>
         <button
           type="button"
           onClick={() => postToSim(iframeRef, 'REMOVE_ANIMAL')}
-          className="rounded-md px-3 py-2 text-sm"
-          style={{ background: '#21262d', border: '1px solid #d0d7de', color: '#24292f' }}
+          className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-700 shadow-sm hover:bg-gray-50"
         >
           <i className="ti ti-minus" />
         </button>
@@ -78,8 +76,7 @@ export default function SimControls({ iframeRef }) {
       <button
         type="button"
         onClick={() => postToSim(iframeRef, 'RECALC')}
-        className="rounded-md px-4 py-2 text-sm font-medium text-white"
-        style={{ background: '#21262d', border: '1px solid #d0d7de' }}
+        className="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm hover:bg-gray-50"
       >
         <i className="ti ti-refresh mr-1" />
         Recalculate Zones
